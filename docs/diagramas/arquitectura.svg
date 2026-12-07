@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, Arial, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+<style>
+.t{font-size:15px;fill:#0f172a}.h{font-size:17px;font-weight:700;fill:#1e1b4b}.s{font-size:13px;fill:#334155}.l{font-size:13px;fill:#475569;font-style:italic}
+.box{fill:#eef2ff;stroke:#4f46e5;stroke-width:1.6}.ag{fill:#fff7ed;stroke:#ea580c;stroke-width:1.6}.dt{fill:#ecfdf5;stroke:#059669;stroke-width:1.6}
+.ln{stroke:#475569;stroke-width:1.8;fill:none;marker-end:url(#a)}.dash{stroke:#64748b;stroke-width:1.5;fill:none;stroke-dasharray:6 5;marker-end:url(#a)}
+.grp{fill:none;stroke:#94a3b8;stroke-width:1.4;stroke-dasharray:2 0}
+</style></defs>
+<rect width="1600" height="900" fill="#fff"/>
+<text x="800" y="36" text-anchor="middle" style="font-size:24px;font-weight:800;fill:#1e1b4b">SoA Studio · Arquitectura del sistema agéntico</text>
+
+<!-- usuario + frontend -->
+<rect class="box" x="30" y="90" width="210" height="80" rx="40"/><text class="h" x="135" y="125" text-anchor="middle">Usuario</text><text class="s" x="135" y="147" text-anchor="middle">admin · analista · auditor</text>
+<rect class="grp" x="30" y="220" width="210" height="560" rx="14"/><text class="h" x="45" y="248">① Frontend</text><text class="s" x="45" y="268">React · TypeScript · Vite</text>
+<rect class="box" x="48" y="290" width="174" height="62" rx="8"/><text class="t" x="135" y="326" text-anchor="middle">Panel · SoA · Brechas</text>
+<rect class="box" x="48" y="372" width="174" height="62" rx="8"/><text class="t" x="135" y="400" text-anchor="middle">Grafo · Auditoría</text><text class="t" x="135" y="420" text-anchor="middle">Documentos</text>
+<rect class="box" x="48" y="454" width="174" height="62" rx="8"/><text class="t" x="135" y="490" text-anchor="middle">Asistente (chat)</text>
+<rect class="ag" x="48" y="536" width="174" height="62" rx="8"/><text class="t" x="135" y="562" text-anchor="middle">Pantalla «Agente»</text><text class="s" x="135" y="582" text-anchor="middle">meta · traza · informe</text>
+<text class="s" x="135" y="640" text-anchor="middle">GitHub Pages</text><text class="s" x="135" y="658" text-anchor="middle">o localhost:5173</text>
+<path class="ln" d="M135 170V220"/>
+
+<!-- API -->
+<rect class="grp" x="300" y="90" width="900" height="760" rx="14"/><text class="h" x="318" y="118">② API · FastAPI  (Render o PC · localhost:8000)</text>
+<rect class="box" x="320" y="140" width="860" height="62" rx="8"/><text class="t" x="750" y="166" text-anchor="middle" style="font-weight:700">Seguridad</text><text class="s" x="750" y="188" text-anchor="middle">JWT + PBKDF2 · roles admin/analista/auditor · límite de peticiones · cabeceras HTTP · validación de entrada</text>
+<path class="ln" d="M240 450H300"/><text class="l" x="246" y="440">HTTPS</text>
+
+<rect class="grp" x="320" y="226" width="860" height="430" rx="12" style="stroke:#ea580c"/><text class="h" x="338" y="254" style="fill:#9a3412">③ Capa agéntica  ·  /api/agent</text>
+<rect class="ag" x="340" y="278" width="230" height="86" rx="10"/><text class="t" x="455" y="308" text-anchor="middle" style="font-weight:700">Orquestador</text><text class="s" x="455" y="330" text-anchor="middle">elige skill · ejecuta pasos</text><text class="s" x="455" y="348" text-anchor="middle">traza · informe</text>
+<rect class="ag" x="640" y="278" width="520" height="86" rx="10"/><text class="t" x="900" y="304" text-anchor="middle" style="font-weight:700">Skills (archivos .md: activación · parámetros · pasos)</text>
+<text class="s" x="900" y="326" text-anchor="middle">revision-privacidad-pims · preparar-auditoria · plan-cierre-brechas</text><text class="s" x="900" y="346" text-anchor="middle">control-calidad-soa · cierre-de-ciclo · consulta-normativa</text>
+<path class="ln" d="M570 321H640"/><text class="l" x="580" y="312">activa</text>
+
+<rect class="ag" x="340" y="410" width="190" height="74" rx="10"/><text class="t" x="435" y="442" text-anchor="middle" style="font-weight:700">Agente Normativo</text><text class="s" x="435" y="464" text-anchor="middle">RAG · grafo · cláusulas</text>
+<rect class="ag" x="550" y="410" width="190" height="74" rx="10"/><text class="t" x="645" y="442" text-anchor="middle" style="font-weight:700">Agente Analista</text><text class="s" x="645" y="464" text-anchor="middle">SoA · brechas · privacidad</text>
+<rect class="ag" x="760" y="410" width="190" height="74" rx="10"/><text class="t" x="855" y="442" text-anchor="middle" style="font-weight:700">Agente Auditor</text><text class="s" x="855" y="464" text-anchor="middle">simulación · consistencia</text>
+<rect class="ag" x="970" y="410" width="190" height="74" rx="10"/><text class="t" x="1065" y="442" text-anchor="middle" style="font-weight:700">Agente Trazabilidad</text><text class="s" x="1065" y="464" text-anchor="middle">guarda versiones ✎</text>
+<path class="ln" d="M900 364V386H435V410"/><path class="ln" d="M900 364V386H645V410"/><path class="ln" d="M900 364V386H855V410"/><path class="ln" d="M900 364V386H1065V410"/>
+<text class="l" x="918" y="380">pasos (cada uno con su agente)</text>
+
+<rect class="ag" x="340" y="536" width="820" height="96" rx="10"/><text class="t" x="750" y="562" text-anchor="middle" style="font-weight:700">Herramientas · mínimo privilegio (cada agente solo usa las suyas)</text>
+<text class="s" x="750" y="584" text-anchor="middle">estado_soa · analizar_brechas · controles_privacidad · verificar_soa · buscar_normativa</text>
+<text class="s" x="750" y="604" text-anchor="middle">consultar_grafo · clausulas_relacionadas · consultar_asistente_rag · simular_auditoria · guardar_version ✎ (solo admin/analista)</text>
+<path class="ln" d="M435 484V536"/><path class="ln" d="M645 484V536"/><path class="ln" d="M855 484V536"/><path class="ln" d="M1065 484V536"/>
+<path class="ln" d="M750 202V226"/>
+
+<rect class="box" x="320" y="690" width="860" height="80" rx="10"/><text class="t" x="750" y="720" text-anchor="middle" style="font-weight:700">Servicios de negocio</text><text class="s" x="750" y="744" text-anchor="middle">SoA y brechas · Chat RAG/GraphRAG · Simulador de auditoría · Exportación XLSX/PDF · Versiones</text>
+<path class="ln" d="M750 632V690"/>
+<path class="ln" d="M1180 171H1210V730H1180" style="stroke:#475569"/>
+
+<!-- datos -->
+<rect class="grp" x="1260" y="90" width="310" height="560" rx="14"/><text class="h" x="1278" y="118">④ Datos y conocimiento</text>
+<rect class="dt" x="1280" y="140" width="270" height="92" rx="10"/><text class="t" x="1415" y="170" text-anchor="middle" style="font-weight:700">SQLite</text><text class="s" x="1415" y="192" text-anchor="middle">usuarios · SoA · evidencias</text><text class="s" x="1415" y="210" text-anchor="middle">versiones · documentos</text>
+<rect class="dt" x="1280" y="252" width="270" height="92" rx="10"/><text class="t" x="1415" y="282" text-anchor="middle" style="font-weight:700">Índice vectorial (NumPy)</text><text class="s" x="1415" y="304" text-anchor="middle">TF-IDF hash · opcional Gemini</text><text class="s" x="1415" y="322" text-anchor="middle">embeddings</text>
+<rect class="dt" x="1280" y="364" width="270" height="92" rx="10"/><text class="t" x="1415" y="394" text-anchor="middle" style="font-weight:700">Grafo (NetworkX)</text><text class="s" x="1415" y="416" text-anchor="middle">amenazas · riesgos · activos</text><text class="s" x="1415" y="434" text-anchor="middle">cláusulas ↔ controles</text>
+<rect class="dt" x="1280" y="476" width="270" height="92" rx="10"/><text class="t" x="1415" y="506" text-anchor="middle" style="font-weight:700">Base de conocimiento</text><text class="s" x="1415" y="528" text-anchor="middle">93 controles ISO/IEC 27001:2022</text><text class="s" x="1415" y="546" text-anchor="middle">+ guías + documentos subidos</text>
+<path class="ln" d="M1210 450H1260"/>
+
+<rect x="1280" y="720" width="270" height="92" rx="46" style="fill:#f1f5f9;stroke:#64748b;stroke-width:1.6;stroke-dasharray:6 4"/><text class="t" x="1415" y="754" text-anchor="middle" style="font-weight:700">☁ Gemini API (opcional)</text><text class="s" x="1415" y="776" text-anchor="middle">sin clave → modo extractivo</text><text class="s" x="1415" y="794" text-anchor="middle">(todo sigue funcionando)</text>
+<path class="dash" d="M1180 730H1280"/><text class="l" x="1195" y="722">resumen · citas</text>
+</svg>

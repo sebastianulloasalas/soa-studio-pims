@@ -1,0 +1,55 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial","fontSize":"15px","primaryColor":"#eef2ff","primaryBorderColor":"#4f46e5","lineColor":"#475569"},"flowchart":{"nodeSpacing":28,"rankSpacing":46,"curve":"basis"}}}%%
+flowchart TB
+  U(["👤 Usuario<br/>admin · analista · auditor"])
+
+  subgraph FE["① Frontend · React + TypeScript + Vite + Tailwind"]
+    direction LR
+    P1["Panel · SoA · Brechas"]
+    P2["Grafo · Auditoría · Documentos"]
+    P3["Asistente (chat)"]
+    P4["🤖 Agente orquestador"]
+  end
+
+  subgraph API["② API · FastAPI (Render o PC)"]
+    SEC["Seguridad<br/>JWT + PBKDF2 · roles · límite de peticiones<br/>cabeceras HTTP · validación de entrada"]
+    subgraph AG["③ Capa agéntica  (/api/agent)"]
+      ORQ{{"Orquestador<br/>elige skill · ejecuta pasos · traza · informe"}}
+      SK["Skills (.md)<br/>revision-privacidad-pims · preparar-auditoria<br/>plan-cierre-brechas · control-calidad-soa<br/>cierre-de-ciclo · consulta-normativa"]
+      A1["Agente<br/>Normativo"]
+      A2["Agente<br/>Analista"]
+      A3["Agente<br/>Auditor"]
+      A4["Agente<br/>Trazabilidad"]
+      TL["Herramientas con mínimo privilegio<br/>estado_soa · analizar_brechas · controles_privacidad · verificar_soa<br/>buscar_normativa · consultar_grafo · clausulas_relacionadas<br/>consultar_asistente_rag · simular_auditoria · guardar_version ✎"]
+    end
+    SRV["Servicios<br/>SoA · Chat RAG/GraphRAG · Auditoría · Exportación"]
+  end
+
+  subgraph DATA["④ Datos y conocimiento"]
+    direction LR
+    DB[("SQLite<br/>usuarios · SoA<br/>evidencias · versiones")]
+    VEC[("Índice vectorial<br/>NumPy · TF-IDF hash")]
+    GR[("Grafo NetworkX<br/>amenazas · riesgos<br/>activos · cláusulas")]
+    KB[("93 controles<br/>ISO/IEC 27001:2022<br/>+ documentos subidos")]
+  end
+
+  LLM(["☁ Gemini API (opcional)<br/>sin clave → modo extractivo"])
+
+  U --> FE
+  FE -- "HTTPS · REST + WebSocket" --> SEC
+  SEC --> ORQ
+  SEC --> SRV
+  ORQ -- "activa" --> SK
+  SK -- "pasos" --> A1 & A2 & A3 & A4
+  A1 & A2 & A3 & A4 --> TL
+  TL --> SRV
+  SRV --> DB & VEC & GR
+  VEC --- KB
+  ORQ -. "resumen · elección de skill" .-> LLM
+  SRV -. "respuesta con citas" .-> LLM
+
+  classDef ag fill:#fff7ed,stroke:#ea580c,color:#431407
+  classDef dt fill:#ecfdf5,stroke:#059669,color:#022c22
+  classDef ex fill:#f1f5f9,stroke:#64748b,stroke-dasharray:4 3,color:#0f172a
+  class ORQ,SK,A1,A2,A3,A4,TL ag
+  class DB,VEC,GR,KB dt
+  class LLM ex

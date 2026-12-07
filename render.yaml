@@ -1,0 +1,24 @@
+# Blueprint de Render (plan gratuito). Crea el servicio desde este archivo: New + > Blueprint.
+services:
+  - type: web
+    name: soa-studio-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://TU-USUARIO.github.io      # sin barra final ni ruta del repositorio
+      - key: GEMINI_API_KEY
+        sync: false                               # opcional; pégala en el panel de Render
+      - key: SEED_DEMO
+        value: "false"
+
+      - key: ALLOW_PUBLIC_REGISTER
+        value: "false"

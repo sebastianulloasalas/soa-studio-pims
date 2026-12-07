@@ -1,0 +1,31 @@
+{
+  "code": "PIMS-UNSA",
+  "name": "PIMS UNSA · ISO/IEC 27701:2025",
+  "framework": "ISO/IEC 27701:2025 (PIMS) + ISO/IEC 27001:2022",
+  "description": "Plantillas del PIMS de la Universidad Nacional de San Agustín de Arequipa: SoA de 78 controles A.1–A.3, inventario de 16 tratamientos, 32 riesgos con su tratamiento, requisitos legales, plan de tratamiento y 12 documentos del sistema de gestión.",
+  "include_base_27001": true,
+  "files": [
+    "PIMS-ROP-001_Inventario_de_tratamientos.xlsx",
+    "PIMS-RSK-AP1_Cuadro_de_evaluacion_de_riesgos.xlsx",
+    "PIMS-RSK-AP2_Cuadro_de_tratamiento_de_riesgos.xlsx",
+    "PIMS-SOA-001_Declaracion_de_aplicabilidad.xlsx",
+    "PIMS-REQ-001-AP1_Lista_de_requisitos_legales_normativos_contractuales.docx",
+    "PIMS-RSK-PLN_Plan_de_tratamiento_del_riesgo.docx",
+    "PIMS-ALC-001_Alcance_del_PIMS.docx",
+    "PIMS-POL-001_Politica_de_privacidad_y_seguridad_de_la_informacion.docx",
+    "PIMS-MET-001_Metodologia_de_evaluacion_y_tratamiento_de_riesgos.docx",
+    "PIMS-RSK-AP3_Informe_sobre_evaluacion_y_tratamiento_de_riesgos.docx",
+    "PIMS-REQ-001_Procedimiento_para_identificacion_de_requisitos.docx",
+    "PIMS-DER-001_Procedimiento_de_atencion_de_derechos_de_titulares.docx",
+    "PIMS-INC-001_Procedimiento_de_gestion_de_incidentes_de_datos_personales.docx",
+    "PIMS-DOC-001_Procedimiento_para_control_de_documentos_y_registros.docx",
+    "PIMS-MCO-001_Procedimiento_para_medidas_correctivas.docx",
+    "PIMS-MCO-001-AP1_Formulario_para_medidas_correctivas.docx",
+    "PIMS-CAP-001_Plan_de_capacitacion_y_concienciacion.docx",
+    "00_RESUMEN_DE_CAMBIOS_Y_FUENTES.docx"
+  ],
+  "clause_links": {
+    "A.3.3": ["CL-5.2"], "A.3.4": ["CL-5.3"], "A.3.13": ["CL-6.1"], "A.3.14": ["CL-7.5"],
+    "A.3.15": ["CL-9.2"], "A.3.16": ["CL-9.1"], "A.3.17": ["CL-7.2", "CL-7.3"], "A.3.12": ["CL-10.2"]
+  }
+}

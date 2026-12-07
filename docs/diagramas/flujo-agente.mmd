@@ -1,0 +1,28 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial","fontSize":"14px","primaryColor":"#eef2ff","primaryBorderColor":"#4f46e5"}}}%%
+sequenceDiagram
+  autonumber
+  actor U as Usuario
+  participant F as Frontend
+  participant O as Orquestador
+  participant S as Skill (.md)
+  participant A as Agente
+  participant T as Herramienta
+  participant D as SoA / Grafo / RAG
+  U->>F: Meta: «Prepara la auditoría del dominio tecnológico»
+  F->>O: POST /api/agent/run (JWT)
+  O->>S: Activación por disparadores (+ validación LLM opcional)
+  S-->>O: Pasos: estado → calidad → brechas → auditoría (por cada brecha)
+  loop cada paso
+    O->>A: ¿Este agente tiene esa herramienta? ¿Rol permitido?
+    alt permitido
+      A->>T: ejecutar(args resueltos desde pasos previos)
+      T->>D: consulta
+      D-->>T: datos
+      T-->>O: resumen + datos (traza: agente, herramienta, ms)
+    else denegado o error
+      O-->>O: registra «denegado/error» y continúa
+    end
+  end
+  O->>O: Consolida informe (Gemini opcional para el resumen)
+  O-->>F: skill, parámetros, traza, informe
+  F-->>U: Línea de tiempo + descarga .md
