@@ -6,7 +6,10 @@ def run(client, hdr, goal, **extra):
 
 
 def test_catalog_is_consistent(client, admin):
-    c = client.get("/api/agent/catalog", headers=admin).json()
+    response = client.get("/api/agent/catalog", headers=admin)
+    assert response.status_code == 200
+    c = response.json()
+    assert set(c) == {"orchestrator", "agents", "tools", "skills"}
     assert {a["id"] for a in c["agents"]} == {"normativo", "analista", "auditor", "archivista"}
     tools = {t["name"] for t in c["tools"]}
     assert len(c["skills"]) >= 6
@@ -18,7 +21,36 @@ def test_catalog_is_consistent(client, admin):
 
 
 def test_agent_requires_auth(client):
+    assert client.get("/api/agent/catalog").status_code == 401
     assert client.post("/api/agent/run", json={"goal": "hola mundo"}).status_code == 401
+
+
+def test_agent_catalog_and_run_http_contract(client, analyst):
+    catalog_response = client.get("/api/agent/catalog", headers=analyst)
+    assert catalog_response.status_code == 200
+    catalog = catalog_response.json()
+    assert isinstance(catalog["orchestrator"], dict)
+    assert all({"id", "name", "objective", "data", "context", "tools"} <= set(a) for a in catalog["agents"])
+    assert all({"name", "description", "write"} <= set(t) for t in catalog["tools"])
+    assert all({"name", "title", "description", "triggers", "params", "steps"} <= set(s) for s in catalog["skills"])
+
+    response = client.post("/api/agent/run", headers=analyst, json={
+        "goal": "Revisa la privacidad de datos personales (PIMS)",
+        "skill": "revision-privacidad-pims",
+        "params": {},
+    })
+    assert response.status_code == 200
+    result = response.json()
+    assert {"skill", "title", "why", "params", "trace", "summary", "report", "sources", "engine", "ms"} <= set(result)
+    assert result["skill"] == "revision-privacidad-pims"
+    assert isinstance(result["trace"], list) and isinstance(result["sources"], list)
+    assert all({"step", "title", "agent", "tool", "args", "status", "summary", "ms"} <= set(step) for step in result["trace"])
+
+
+def test_agent_run_rejects_invalid_or_extra_input(client, analyst):
+    headers = {**analyst, "X-Project": "1"}
+    assert client.post("/api/agent/run", headers=headers, json={"goal": "x"}).status_code == 422
+    assert client.post("/api/agent/run", headers=headers, json={"goal": "tarea valida", "unknown": True}).status_code == 422
 
 
 def test_skill_activation_by_trigger(client, admin):

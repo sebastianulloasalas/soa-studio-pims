@@ -10,6 +10,13 @@ os.environ.pop("GEMINI_API_KEY", None)
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app.main import app  # noqa: E402
+from app.security import limiter  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def reset_in_memory_rate_limits():
+    """Aísla los límites en memoria entre casos; dentro de cada caso siguen activos."""
+    limiter.hits.clear()
 
 
 @pytest.fixture(scope="session")
